@@ -1,5 +1,7 @@
 # Welcome to the Serpent.Chain wiki / documentation!
 
+This is just started and nothing I myself would like to read.
+
 ## Introduction
 Serpent.Chain started as a part of [Serpent.MessageBus](https://github.com/ErikRBergman/Serpent.MessageBus) as a way to customize the behavior of the message bus subscriptions. 
 I found out that I and other people were not that interested in message bus functionality, but rather wanted to use it's the decorators.
