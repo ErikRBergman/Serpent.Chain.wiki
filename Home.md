@@ -1,15 +1,14 @@
 # Welcome to the Serpent.Chain wiki / documentation!
 
 ## Introduction
-Serpent.Chain started as a part of Serpent.MessageBus as a way to customize the behavior of the message bus subscriptions. 
-I found out, people were not that interested in message bus functionality, but rather just wanted to use it's decorators.
+Serpent.Chain started as a part of [Serpent.MessageBus](https://github.com/ErikRBergman/Serpent.MessageBus) as a way to customize the behavior of the message bus subscriptions. 
+I found out that I and other people were not that interested in message bus functionality, but rather wanted to use it's the decorators.
 
 Serpent.Chain is a package that allows you to add various common cross cutting concerns (decorators) to your code with little effort. Serpent.Chain contains a set of decorators that you (I) use rather often in stand alone ASP.NET Core Windows Services, Azure Service Fabric services and ASP.NET Core web applications/api's.
 
-The project use mostly fluent coding style allow you to pack as much as possible in a single line, and get better readability.
+Serpent.Chain allows you to code with a rather fluent coding style to allow you to write compact readable code with powerful functionality in a single line / statement, and improve readability.
 
 For example, you can easily parallelize, retry after a period of time, limit throughput, limit access to a service based on a key and much more.
-
 
 ## How to install
 If you use Visual Studio, open the NuGet client for your project and find `Serpent.Chain`.
@@ -39,16 +38,18 @@ using Serpent.Chain;
 
 
 
-#### More complex example
+#### A more complex example
 Let's say you have some online service and you want to send notifications to your customers. We'll use `SmtpClient` for this example but it could just as well be push notifications through Azure Notification hubs or anything else.
 
 ```csharp
 public interface INotificationService
 {
-	Task SendNotificationAsync(NotificationData notification);
+    Task SendNotificationAsync(NotificationData notification);
 }
 ```
-The "normal" implementation:
+
+A "normal" implementation:
+
 ```csharp
 public class NotificationService : INotificationService
 {
@@ -56,12 +57,17 @@ public class NotificationService : INotificationService
 
     public Task SendNotificationAsync(NotificationData notification)
     {
-        return this.smtpClient.SendMailAsync(new MailMessage("noreply@serpent.chain", notification.RecipientEmailAddress, notification.Subject, notification.Body));
+        return this.smtpClient.SendMailAsync(
+            new MailMessage(
+                "noreply@serpent.chain", 
+                notification.RecipientEmailAddress, 
+                notification.Subject, 
+                notification.Body));
     }
 }
-```
-The client:
-```csharp
+
+public async Task SendNotifications()
+{
 INotificationService notificationService = new NotificationService();
 
 var recipients = new[] { "a@test.com", "b@test.com", "c@test.com" };
